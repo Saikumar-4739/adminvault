@@ -101,7 +101,7 @@
     "@types/nodemailer": "^7.0.4",
     "@types/pg": "^8.16.0",
     "@types/ua-parser-js": "^0.7.39",
-    "axios": "^1.15.0",
+    "axios": "^1.15.2",
     "axios-retry": "^4.5.0",
     "bcrypt": "^6.0.0",
     "class-transformer": "^0.5.1",
