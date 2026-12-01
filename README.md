@@ -1,12 +1,16 @@
-# 🏦 BOS Vault - Professional Management Dashboard
+# 🏦 Admin Vault - Professional Management Dashboard
 
-**BOS Vault** is a premium, high-performance internal administration dashboard built with a modern monorepo architecture. It streamlines employee management, Slack integrations, and complex data consolidation with a "wow" factor UI and robust backend services.
+**Admin Vault** is a premium, high-performance internal administration dashboard built with a modern monorepo architecture. It streamlines employee management, Slack integrations, and complex data consolidation with a "wow" factor UI and robust backend services.
 
 ---
 
 ## ✨ Key Features
 
 - **👔 Employee Directory**: Comprehensive management of personnel records and profiles.
+- **🎫 Tickets & Asset Info**: Support ticket handling and IT asset tracking.
+- **🧾 Procurement & Licenses**: Purchase workflows and software license management.
+- **📚 Knowledge Base & Documents**: Searchable internal articles and document storage.
+- **🔔 Notifications & Email**: Real-time WebSocket notifications and email delivery.
 - **💬 Slack Multi-Integration**: Deep integration with Slack for user sync, group management, and automated notifications.
 - **📋 Advanced Request Tracking**: Persistent table states, consolidated request views, and optimized data fetching.
 - **📊 Real-time Analytics**: Beautiful data visualizations using Recharts and interactive dashboards.
@@ -21,16 +25,21 @@
 The project uses **Nx** for monorepo management, ensuring efficient builds and shared code across the stack.
 
 ```text
-bosvault/
+adminvault/
 ├── packages/
 │   ├── frontend/         # Next.js 15+ React Application
 │   ├── backend/          # NestJS REST & WebSocket API
+│   │   └── src/app/features/  # asset-info, auth-users, dashboard, documents, email,
+│   │                          # employees, knowledge-base, licenses, masters,
+│   │                          # notifications, procurement, reports, tickets, websocket
 │   └── libs/             # Shared Libraries
 │       ├── shared-models/     # DB Entities & Type Definitions
 │       ├── shared-services/   # Shared Business Logic
 │       └── backend-utils/     # Node.js Utilities
 ├── documents/            # Configuration & Documentation
-│   └── environments/     # .env templates for Dev/Live
+│   ├── environments/     # .env templates for Dev/Live
+│   ├── deployment/       # deploy.sh & nginx.conf
+│   └── sql/              # Manual SQL migrations (alters.sql)
 └── uploads/              # Local storage for file uploads
 ```
 
@@ -47,7 +56,7 @@ bosvault/
 1. Clone the repository:
    ```bash
    git clone <repository-url>
-   cd bos-vault
+   cd adminvault
    ```
 
 2. Install dependencies (using legacy peer deps for cross-package compatibility):
@@ -59,8 +68,13 @@ bosvault/
 1. Navigate to `documents/environments/`.
 2. Create/update your environment file (e.g., `dev.env`).
 3. Ensure the following variables are set:
-   - `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_DATABASE`
-   - `JWT_SECRET`, `GOOGLE_CLIENT_ID`, `SLACK_BOT_TOKEN`, etc.
+   - Database: `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_DATABASE`
+   - Auth: `JWT_SECRET`, `JWT_REFRESH_SECRET_KEY`, `SESSION_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CALLBACK_URL`
+   - App: `NODE_ENV`, `PORT` (default `3001`), `FRONTEND_URL`, `APP_AVS_SERVICE_URL`, `NEXT_PUBLIC_APP_AVS_SERVICE_URL`
+   - Integrations: `SLACK_BOT_TOKEN`, `EMAIL_USER`, `EMAIL_PASS`
+   - Uploads & limits: `UPLOAD_DIR`, `MAX_FILE_SIZE`, `RATE_LIMIT_TTL`, `RATE_LIMIT_MAX`
+
+> **Note:** TypeORM `synchronize` is disabled. Apply schema changes manually (see `documents/sql/alters.sql`). SSL is enabled automatically for Aiven and Azure database hosts.
 
 ---
 
@@ -74,6 +88,12 @@ bosvault/
 | `npm run build:all` | 📦 Build Shared, Backend, and Frontend for production |
 | `npm run clean` | 🧹 Clean `node_modules` and build artifacts |
 | `npm run start:backend` | 🟢 Run built Backend production server |
+
+---
+
+## 🚢 Deployment
+
+`documents/deployment/deploy.sh` pulls the latest code, builds shared libs, backend and frontend, then restarts the backend via PM2 (`bosvault-backend`). An example Nginx config is in `documents/deployment/nginx.conf`.
 
 ---
 

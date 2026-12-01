@@ -25,7 +25,7 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: 'BOS Vault - Platform',
+  title: 'Admin Vault - Platform',
   description: 'Modern management platform for companies, employees, assets, and more',
   manifest: '/manifest.json',
   icons: {

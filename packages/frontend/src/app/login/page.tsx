@@ -112,7 +112,7 @@ const LoginPage: React.FC = () => {
                                 <h1 className="text-4xl font-black leading-tight mb-3 tracking-tight">
                                     <span className={isDarkMode ? 'text-white' : 'text-slate-900'}>Welcome to </span>
                                     <span className="bg-gradient-to-r from-blue-500 via-cyan-500 to-indigo-500 bg-clip-text text-transparent animate-gradient">
-                                        BOS Vault
+                                        Admin Vault
                                     </span>
                                 </h1>
                                 <p className={`text-base leading-relaxed max-w-none font-medium ${isDarkMode ? 'text-gray-400' : 'text-slate-500'}`}>
@@ -274,7 +274,7 @@ const LoginPage: React.FC = () => {
                                         <div className="w-8 h-8 flex items-center justify-center overflow-hidden">
                                             <img src="/logo.jpeg" alt="Logo" className="h-8 w-8 object-contain" />
                                         </div>
-                                        <h1 className={`text-lg font-black bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent`}>BOS Vault</h1>
+                                        <h1 className={`text-lg font-black bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent`}>Admin Vault</h1>
                                     </div>
                                     <p className={`text-[10px] font-medium transition-colors duration-700 ${isDarkMode ? 'text-gray-400' : 'text-slate-500'}`}>Sign in to your account</p>
                                 </div>
@@ -431,7 +431,7 @@ const LoginPage: React.FC = () => {
                 {/* Footer */}
                 <div className="absolute bottom-6 left-0 right-0 z-20 text-center">
                     <p className={`text-[10px] font-bold uppercase tracking-widest transition-colors duration-700 ${isDarkMode ? 'text-gray-600' : 'text-gray-400'}`}>
-                        © 2026 BOS Vault • Secure Access
+                        © 2026 Admin Vault • Secure Access
                     </p>
                 </div>
 

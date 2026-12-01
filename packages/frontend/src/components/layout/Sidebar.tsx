@@ -176,7 +176,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = true, onClose }) => {
                             <img src="/logo.jpeg" alt="Logo" className="h-8 w-8 object-contain" />
                         </div>
                         <h1 className="text-lg font-black text-white tracking-tight group-hover:text-blue-400 transition-colors">
-                            BOS Vault
+                            Admin Vault
                         </h1>
                     </Link>
                     <button onClick={onClose} className="lg:hidden p-1 rounded-md hover:bg-slate-800 text-slate-400">

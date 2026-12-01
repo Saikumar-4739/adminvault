@@ -1,6 +1,6 @@
 # @bosvault/shared-services
 
-Shared services library for BosVault application providing API service classes for frontend-backend communication.
+Shared services library for Admin Vault application providing API service classes for frontend-backend communication.
 
 ## Features
 
@@ -15,7 +15,7 @@ Shared services library for BosVault application providing API service classes f
 
 ## Installation
 
-This package is part of the BosVault monorepo and is automatically available to other packages.
+This package is part of the Admin Vault monorepo and is automatically available to other packages.
 
 ```bash
 yarn install
@@ -272,4 +272,4 @@ yarn type-check
 
 ## License
 
-Private - BosVault Internal Use Only
+Private - Admin Vault Internal Use Only

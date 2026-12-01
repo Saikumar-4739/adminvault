@@ -42,7 +42,7 @@ const WelcomePage: React.FC = () => {
         <div className="flex flex-col items-center justify-center min-h-[85vh] p-8 -mt-12 animate-slide-up space-y-10">
             <div className="max-w-2xl text-center space-y-3">
                 <h1 className="text-xl md:text-3xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-                    Welcome to <span className="bg-gradient-to-r from-blue-500 via-indigo-600 to-purple-600 bg-clip-text text-transparent animate-gradient">BOS Vault</span>
+                    Welcome to <span className="bg-gradient-to-r from-blue-500 via-indigo-600 to-purple-600 bg-clip-text text-transparent animate-gradient">Admin Vault</span>
                     {user?.fullName && (
                         <span className="text-lg md:text-xl font-bold text-slate-500 dark:text-slate-400 opacity-80 ml-2">
                             / {user.fullName}

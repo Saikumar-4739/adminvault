@@ -159,14 +159,14 @@ export class EmailInfoService {
 
     const emailUser = this.configService.get<string>('EMAIL_USER');
     const mailOptions = {
-      from: `"BOS Vault System" <${emailUser}>`,
+      from: `"Admin Vault System" <${emailUser}>`,
       to: adminEmail,
       replyTo: request.email,
       subject: `[Priority: Action Required] New Access Request from ${request.name}`,
       html: `
 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333; line-height: 1.6; border: 1px solid #eee; border-radius: 8px; padding: 20px;">
   <div style="border-bottom: 2px solid #4f46e5; padding-bottom: 10px; margin-bottom: 20px;">
-    <h2 style="color: #4f46e5; margin: 0;">BOS Vault</h2>
+    <h2 style="color: #4f46e5; margin: 0;">Admin Vault</h2>
   </div>
   
   <p>Hello <strong>Admin</strong>,</p>
@@ -192,7 +192,7 @@ export class EmailInfoService {
   </div>
   
   <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
-  <p style="font-size: 11px; color: #94a3b8; text-align: center;">BOS Vault System • Automated notification • Do not reply</p>
+  <p style="font-size: 11px; color: #94a3b8; text-align: center;">Admin Vault System • Automated notification • Do not reply</p>
 </div>
             `,
     };
@@ -206,17 +206,17 @@ export class EmailInfoService {
 
       // 2. Requester Acknowledgement
       const ackMailOptions = {
-        from: `"BOS Vault Security" <${emailUser}>`,
+        from: `"Admin Vault Security" <${emailUser}>`,
         to: request.email,
         subject: `Acknowledgement: We've received your access request`,
         html: `
 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333; line-height: 1.6; border: 1px solid #eee; border-radius: 8px; padding: 20px;">
   <div style="border-bottom: 2px solid #4f46e5; padding-bottom: 10px; margin-bottom: 20px;">
-    <h2 style="color: #4f46e5; margin: 0;">BOS Vault</h2>
+    <h2 style="color: #4f46e5; margin: 0;">Admin Vault</h2>
   </div>
   
   <p>Hello <strong>${request.name}</strong>,</p>
-  <p>Thank you for your interest in <strong>BOS Vault</strong>. We've successfully received your request for access.</p>
+  <p>Thank you for your interest in <strong>Admin Vault</strong>. We've successfully received your request for access.</p>
   
   <p>Our administrative team is currently reviewing your application. You will receive a separate email once your access has been approved.</p>
   
@@ -225,7 +225,7 @@ export class EmailInfoService {
   </div>
   
   <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
-  <p style="font-size: 11px; color: #94a3b8; text-align: center;">BOS Vault System • Automated acknowledgement • Do not reply</p>
+  <p style="font-size: 11px; color: #94a3b8; text-align: center;">Admin Vault System • Automated acknowledgement • Do not reply</p>
 </div>
         `,
       };
@@ -255,13 +255,13 @@ export class EmailInfoService {
     const emailUser = this.configService.get<string>('EMAIL_USER');
 
     const mailOptions = {
-      from: `"BOS Vault Support" <${emailUser}>`,
+      from: `"Admin Vault Support" <${emailUser}>`,
       to: recipientEmail,
       subject: `[Ticket Received] ${ticket.ticketCode} - ${ticket.subject}`,
       html: `
 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333; line-height: 1.6; border: 1px solid #eee; border-radius: 8px; padding: 20px;">
   <div style="border-bottom: 2px solid #4f46e5; padding-bottom: 10px; margin-bottom: 20px;">
-    <h2 style="color: #4f46e5; margin: 0;">BOS Vault Support</h2>
+    <h2 style="color: #4f46e5; margin: 0;">Admin Vault Support</h2>
   </div>
   
   <p>Hello <strong>${roleName}</strong>,</p>
@@ -295,7 +295,7 @@ export class EmailInfoService {
   </div>
   
   <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
-  <p style="font-size: 11px; color: #94a3b8; text-align: center;">BOS Vault System • Automated notification • Do not reply</p>
+  <p style="font-size: 11px; color: #94a3b8; text-align: center;">Admin Vault System • Automated notification • Do not reply</p>
 </div>
 `,
 
@@ -334,13 +334,13 @@ export class EmailInfoService {
 
     const emailUser = this.configService.get<string>('EMAIL_USER');
     const mailOptions = {
-      from: `"BOS Vault Support" < ${emailUser}> `,
+      from: `"Admin Vault Support" < ${emailUser}> `,
       to: recipientEmail,
       subject: `[Ticket Update] ${ticket.ticketCode} - Status Changed to ${newStatus} `,
       html: `
 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333; line-height: 1.6; border: 1px solid #eee; border-radius: 8px; padding: 20px;">
   <div style="border-bottom: 2px solid #4f46e5; padding-bottom: 10px; margin-bottom: 20px;">
-    <h2 style="color: #4f46e5; margin: 0;">BOS Vault Support</h2>
+    <h2 style="color: #4f46e5; margin: 0;">Admin Vault Support</h2>
   </div>
   
   <p>Hello <strong>${roleName}</strong>,</p>
@@ -366,7 +366,7 @@ export class EmailInfoService {
   </div>
   
   <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
-  <p style="font-size: 11px; color: #94a3b8; text-align: center;">BOS Vault System • Automated notification • Do not reply</p>
+  <p style="font-size: 11px; color: #94a3b8; text-align: center;">Admin Vault System • Automated notification • Do not reply</p>
 </div>
             `,
 
@@ -388,17 +388,17 @@ export class EmailInfoService {
 
     const emailUser = this.configService.get<string>('EMAIL_USER');
     const mailOptions = {
-      from: `"BOS Vault Security" <${emailUser}>`,
+      from: `"Admin Vault Security" <${emailUser}>`,
       to: email,
       subject: `[Security] Password Reset Request`,
       html: `
 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333; line-height: 1.6; border: 1px solid #eee; border-radius: 8px; padding: 20px;">
   <div style="border-bottom: 2px solid #ef4444; padding-bottom: 10px; margin-bottom: 20px;">
-    <h2 style="color: #ef4444; margin: 0;">BOS Vault Security</h2>
+    <h2 style="color: #ef4444; margin: 0;">Admin Vault Security</h2>
   </div>
   
   <p>Hello,</p>
-  <p>We received a request to reset your BOS Vault password. If you initiated this, please use the button below to set a new password.</p>
+  <p>We received a request to reset your Admin Vault password. If you initiated this, please use the button below to set a new password.</p>
   
   <div style="background: #fff5f5; padding: 15px; border-radius: 6px; margin: 20px 0; border: 1px solid #feb2b2; text-align: center;">
     <p style="margin: 0; font-size: 13px; color: #c53030;"><strong>Security Warning:</strong> This link will expire in 60 minutes.</p>
@@ -413,7 +413,7 @@ export class EmailInfoService {
   <p style="font-size: 12px; color: #718096; margin-top: 20px;">If you didn't request this, you can safely ignore this email.</p>
   
   <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
-  <p style="font-size: 11px; color: #94a3b8; text-align: center;">BOS Vault System • Automated notification • Do not reply</p>
+  <p style="font-size: 11px; color: #94a3b8; text-align: center;">Admin Vault System • Automated notification • Do not reply</p>
 </div>
             `,
     };
@@ -468,13 +468,13 @@ export class EmailInfoService {
     }
 
     const mailOptions = {
-      from: `"BOS Vault Assets" <${emailUser}>`,
+      from: `"Admin Vault Assets" <${emailUser}>`,
       to: recipientEmail,
       subject: subjectLine,
       html: `
 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333; line-height: 1.6; border: 1px solid #eee; border-radius: 8px; padding: 20px;">
   <div style="border-bottom: 2px solid #4f46e5; padding-bottom: 10px; margin-bottom: 20px;">
-    <h2 style="color: #4f46e5; margin: 0;">BOS Vault Assets</h2>
+    <h2 style="color: #4f46e5; margin: 0;">Admin Vault Assets</h2>
   </div>
   
   <p>Hello <strong>${recipientName}</strong>,</p>
@@ -503,7 +503,7 @@ export class EmailInfoService {
   </div>
   
   <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
-  <p style="font-size: 11px; color: #94a3b8; text-align: center;">BOS Vault System • Automated notification • Do not reply</p>
+  <p style="font-size: 11px; color: #94a3b8; text-align: center;">Admin Vault System • Automated notification • Do not reply</p>
 </div>
             `,
     };
@@ -527,13 +527,13 @@ export class EmailInfoService {
     const emailUser = this.configService.get<string>('EMAIL_USER');
 
     const mailOptions = {
-      from: `"BOS Vault Procurement" <${emailUser}>`,
+      from: `"Admin Vault Procurement" <${emailUser}>`,
       to: recipientEmail,
       subject: `[Approval Required] New Purchase Order: ${poNumber}`,
       html: `
 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333; line-height: 1.6; border: 1px solid #eee; border-radius: 8px; padding: 20px;">
   <div style="border-bottom: 2px solid #4f46e5; padding-bottom: 10px; margin-bottom: 20px;">
-    <h2 style="color: #4f46e5; margin: 0;">BOS Vault Procurement</h2>
+    <h2 style="color: #4f46e5; margin: 0;">Admin Vault Procurement</h2>
   </div>
   
   <p>Hello <strong>${recipientName}</strong>,</p>
@@ -567,7 +567,7 @@ export class EmailInfoService {
   </div>
   
   <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
-  <p style="font-size: 11px; color: #94a3b8; text-align: center;">BOS Vault System • Automated notification • Do not reply</p>
+  <p style="font-size: 11px; color: #94a3b8; text-align: center;">Admin Vault System • Automated notification • Do not reply</p>
 </div>
       `,
     };
@@ -585,13 +585,13 @@ export class EmailInfoService {
   async sendVaultOtpEmail(email: string, otp: string): Promise<boolean> {
     const emailUser = this.configService.get<string>('EMAIL_USER');
     const mailOptions = {
-      from: `"BOS Vault Security" <${emailUser}>`,
+      from: `"Admin Vault Security" <${emailUser}>`,
       to: email,
       subject: `[Security] Your Vault Security Key OTP`,
       html: `
 <div style="font-family: Arial, sans-serif; max-width: 500px; margin: 0 auto; color: #333; line-height: 1.6; border: 1px solid #eee; border-radius: 8px; padding: 20px;">
   <div style="border-bottom: 2px solid #4f46e5; padding-bottom: 10px; text-align: center; margin-bottom: 25px;">
-    <h2 style="color: #4f46e5; margin: 0;">BOS Vault Security</h2>
+    <h2 style="color: #4f46e5; margin: 0;">Admin Vault Security</h2>
   </div>
   
   <p style="text-align: center; font-weight: bold; font-size: 18px; margin-bottom: 10px; color: #111827;">Vault Security OTP</p>
@@ -604,7 +604,7 @@ export class EmailInfoService {
   <p style="font-size: 12px; color: #6b7280; text-align: center; margin-top: 20px;">If you did not request this, please secure your account immediately.</p>
   
   <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
-  <p style="font-size: 11px; color: #94a3b8; text-align: center;">BOS Vault System • Automated notification • Do not reply</p>
+  <p style="font-size: 11px; color: #94a3b8; text-align: center;">Admin Vault System • Automated notification • Do not reply</p>
 </div>
       `,
     };

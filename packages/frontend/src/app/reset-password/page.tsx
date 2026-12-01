@@ -76,7 +76,7 @@ function ResetPasswordContent() {
                             <ShieldCheck className="w-10 h-10" />
                         </div>
                         <h2 className="text-3xl font-black text-white mb-2 tracking-tight">New Password</h2>
-                        <p className="text-slate-400">Set a secure password for your BosVault account.</p>
+                        <p className="text-slate-400">Set a secure password for your Admin Vault account.</p>
                     </div>
 
                     <form onSubmit={handleResetPassword} className="space-y-6">
@@ -138,7 +138,7 @@ function ResetPasswordContent() {
 
                 {/* Footer Brand */}
                 <div className="mt-8 text-center text-slate-500 text-sm font-medium">
-                    Protected by BosVault Security Engine
+                    Protected by Admin Vault Security Engine
                 </div>
             </div>
         </div>

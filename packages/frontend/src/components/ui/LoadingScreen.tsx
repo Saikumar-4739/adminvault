@@ -3,7 +3,7 @@
 import React from 'react';
 
 /**
- * Global Loading Component for BosVault
+ * Global Loading Component for Admin Vault
  * Provides a smooth transition between pages and consistent visual feedback
  */
 interface LoadingScreenProps {
@@ -24,7 +24,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = () => {
                         <img src="/logo.jpeg" alt="Logo" className="h-16 w-16 object-contain animate-float" />
                         <div className="flex flex-col items-center">
                             <h1 className="text-2xl font-black tracking-tighter text-white italic leading-none">
-                                BOS Vault
+                                Admin Vault
                             </h1>
                             <div className="h-1 w-32 bg-slate-800 mt-4 rounded-full overflow-hidden">
                                 <div className="h-full bg-blue-500 w-1/3 animate-[loading-bar_1.5s_infinite_ease-in-out]"></div>

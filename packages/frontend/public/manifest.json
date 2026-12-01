@@ -1,6 +1,6 @@
 {
-    "name": "BosVault",
-    "short_name": "BosVault",
+    "name": "Admin Vault",
+    "short_name": "Admin Vault",
     "description": "Enterprise IT Asset Management Platform",
     "start_url": "/",
     "display": "standalone",
