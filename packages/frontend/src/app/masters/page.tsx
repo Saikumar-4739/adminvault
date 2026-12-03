@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 
-import { Building2, Users, Package, Smartphone, AppWindow, Store, Search, FileText, Settings2 } from 'lucide-react';
+import { Building2, Users, Package, Smartphone, AppWindow, Store, Search, Settings2 } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { RouteGuard } from '@/components/auth/RouteGuard';
 import { UserRoleEnum } from '@bosvault/shared-models';
@@ -17,7 +17,6 @@ const LicensesMasterView = dynamic(() => import('./components/licenses-master-vi
 
 const VendorsMasterView = dynamic(() => import('./components/vendors-master-view').then(mod => mod.VendorsMasterView), { loading: () => <p className="animate-pulse p-8 text-center text-xs font-black uppercase tracking-widest text-slate-400">Loading Vendors...</p> });
 const RemoteMasterView = dynamic(() => import('./components/remote-master-view').then(mod => mod.RemoteMasterView), { loading: () => <p className="animate-pulse p-8 text-center text-xs font-black uppercase tracking-widest text-slate-400">Loading Remote Tools...</p> });
-const DocumentsMasterView = dynamic(() => import('./components/documents-master-view').then(mod => mod.DocumentsMasterView), { loading: () => <p className="animate-pulse p-8 text-center text-xs font-black uppercase tracking-widest text-slate-400">Loading Documents...</p> });
 
 
 interface MasterItem {
@@ -93,14 +92,6 @@ const MastersPage: React.FC = () => {
             icon: Store,
             color: 'from-indigo-600 to-violet-700',
             component: VendorsMasterView
-        },
-        {
-            id: 'document-hub',
-            title: 'Document Vault',
-            description: 'Manage organizational documents and templates',
-            icon: FileText,
-            color: 'from-blue-600 to-indigo-700',
-            component: DocumentsMasterView
         },
     ];
 

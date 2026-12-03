@@ -24,9 +24,6 @@ export class AuthUsersEntity {
   @Column('text', { name: 'password_hash', nullable: true, comment: 'Hashed password' })
   passwordHash: string;
 
-  @Column('text', { name: 'vault_password_hash', nullable: true, comment: 'Hashed vault password' })
-  vaultPasswordHash: string;
-
   @Column('varchar', { name: 'google_id', length: 255, nullable: true, comment: 'Google ID for OAuth' })
   googleId: string;
 
@@ -53,12 +50,6 @@ export class AuthUsersEntity {
 
   @Column('timestamp', { name: 'password_changed_at', nullable: true, comment: 'Timestamp of last password change' })
   passwordChangedAt: Date;
-
-  @Column('varchar', { name: 'vault_reset_otp', length: 10, nullable: true, comment: 'OTP for vault password reset' })
-  vaultResetOtp: string;
-
-  @Column('timestamp', { name: 'vault_reset_otp_expiry', nullable: true, comment: 'Expiry for vault reset OTP' })
-  vaultResetOtpExpiry: Date;
 
   @UpdateDateColumn({ name: 'updated_at', type: 'timestamp', comment: 'Record last update timestamp' })
   updatedAt: Date;

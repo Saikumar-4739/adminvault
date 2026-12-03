@@ -8,6 +8,8 @@ import { Select } from '@/components/ui/Select';
 import { AssetStatusEnum, ComplianceStatusEnum, EncryptionStatusEnum } from '@bosvault/shared-models';
 import { assetService, companyService, deviceConfigService, assetTypeService } from '@/lib/api/services';
 import { useToast } from '@/contexts/ToastContext';
+import { DynamicCustomFieldsSection } from '@/components/dynamic/DynamicCustomFieldsSection';
+import { customFieldsApi } from '@/lib/api/dynamic';
 
 interface AssetFormModalProps {
     isOpen: boolean;
@@ -26,6 +28,7 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({ isOpen, onClose,
     const [companies, setCompanies] = useState<any[]>([]);
     const [deviceConfigs, setDeviceConfigs] = useState<any[]>([]);
     const [assetTypes, setAssetTypes] = useState<any[]>([]);
+    const [customFieldValues, setCustomFieldValues] = useState<Record<string, any>>({});
     const [formData, setFormData] = useState({
         deviceId: '',
         deviceConfigId: '',
@@ -126,6 +129,7 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({ isOpen, onClose,
                     assignedToEmployeeId: undefined,
                     previousUserEmployeeId: undefined
                 });
+                setCustomFieldValues({});
             }
         }
     }, [isOpen, asset, fetchDeviceConfigs, fetchAssetTypes, fetchCompanies]);
@@ -152,6 +156,10 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({ isOpen, onClose,
                 : await assetService.createAsset(payload as any);
 
             if (response.status) {
+                const savedId = asset?.id || (response as any)?.data?.id || (response as any)?.asset?.id;
+                if (savedId && Object.keys(customFieldValues).length > 0) {
+                    await customFieldsApi.upsertValues('assets', savedId, customFieldValues, Number(formData.companyId) || undefined).catch(() => {});
+                }
                 success('Success', asset ? 'Asset updated successfully' : 'Asset created successfully');
                 onSuccess();
                 onClose();
@@ -275,6 +283,13 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({ isOpen, onClose,
                         className="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white resize-none focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all"
                     />
                 </div>
+
+                <DynamicCustomFieldsSection
+                    entityType="assets"
+                    recordId={asset?.id}
+                    values={customFieldValues}
+                    onChange={setCustomFieldValues}
+                />
 
                 {/* Action Buttons */}
                 <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-200 dark:border-slate-700">

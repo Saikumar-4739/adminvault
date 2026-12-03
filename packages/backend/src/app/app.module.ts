@@ -14,7 +14,6 @@ import { ReportsModule } from './features/reports/reports.module';
 import { DashboardModule } from './features/dashboard/dashboard.module';
 import { DocumentsModule } from './features/documents/documents.module';
 import { KnowledgeBaseModule } from './features/knowledge-base/knowledge-base.module';
-import { ProcurementModule } from './features/procurement/procurement.module';
 import { NotificationsModule } from './features/notifications/notifications.module';
 import configuration from '../config/configuration';
 import { APP_GUARD } from '@nestjs/core';
@@ -44,7 +43,6 @@ import { EmailModule } from './features/email/email.module';
     DashboardModule,
     DocumentsModule,
     KnowledgeBaseModule,
-    ProcurementModule,
     NotificationsModule,
     EventEmitterModule.forRoot(),
     WebSocketModule,

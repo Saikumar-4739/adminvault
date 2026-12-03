@@ -4,9 +4,7 @@ import { AssetTypeModule } from './asset-type/asset-type.module';
 import { BrandModule } from './brand/brand.module';
 import { VendorModule } from './vendor/vendor.module';
 import { LicenseModule } from './license/license.module';
-import { SlackUserModule } from './slack-user/slack-user.module';
 import { CompanyInfoModule } from './company-info/company-info.module';
-import { CredentialVaultModule } from './credential-vault/credential-vault.module';
 import { RemoteModule } from './remote/remote.module';
 
 @Module({
@@ -16,9 +14,7 @@ import { RemoteModule } from './remote/remote.module';
         BrandModule,
         VendorModule,
         LicenseModule,
-        SlackUserModule,
         CompanyInfoModule,
-        CredentialVaultModule,
         RemoteModule
     ],
 })

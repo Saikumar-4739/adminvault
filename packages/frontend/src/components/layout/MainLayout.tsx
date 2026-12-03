@@ -13,9 +13,15 @@ import { CommandPalette } from '../CommandPalette';
 // Memoize the layout shell to prevent unnecessary re-renders
 const LayoutShell = memo(function LayoutShell({ children, isLoading }: { children: React.ReactNode, isLoading: boolean }) {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
+    // Start expanded initially on desktop; user can collapse/expand via TopBar or Sidebar toggle
+    const [isDesktopExpanded, setIsDesktopExpanded] = React.useState(true);
 
-    const toggleMobileMenu = React.useCallback(() => {
-        setIsMobileMenuOpen(prev => !prev);
+    const toggleMenu = React.useCallback(() => {
+        if (typeof window !== 'undefined' && window.innerWidth >= 1024) {
+            setIsDesktopExpanded(prev => !prev);
+        } else {
+            setIsMobileMenuOpen(prev => !prev);
+        }
     }, []);
 
     const closeMobileMenu = React.useCallback(() => {
@@ -34,11 +40,14 @@ const LayoutShell = memo(function LayoutShell({ children, isLoading }: { childre
 
             <Sidebar
                 isOpen={isMobileMenuOpen}
+                isDesktopExpanded={isDesktopExpanded}
+                onToggleDesktop={() => setIsDesktopExpanded(prev => !prev)}
+                onExpandDesktop={() => setIsDesktopExpanded(true)}
                 onClose={closeMobileMenu}
             />
 
             <div className="flex-1 flex flex-col overflow-hidden relative w-full">
-                <TopBar onMenuClick={toggleMobileMenu} />
+                <TopBar onMenuClick={toggleMenu} />
                 <main className="flex-1 overflow-y-auto scrollbar-hide w-full">
                     {children}
                 </main>

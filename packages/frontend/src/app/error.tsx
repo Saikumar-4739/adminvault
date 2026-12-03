@@ -39,11 +39,11 @@ export default function Error({
                     Try Again
                 </Button>
                 <Button
-                    onClick={() => window.location.href = '/dashboard'}
+                    onClick={() => window.location.href = '/welcome'}
                     variant="outline"
                     leftIcon={<Home className="w-4 h-4" />}
                 >
-                    Back to Dashboard
+                    Return Home
                 </Button>
             </div>
 

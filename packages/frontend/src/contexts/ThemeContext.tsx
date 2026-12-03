@@ -16,8 +16,8 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-    const [theme, setThemeState] = useState<Theme>('dark');
-    const [isDarkMode, setIsDarkMode] = useState(true);
+    const [theme, setThemeState] = useState<Theme>('light');
+    const [isDarkMode, setIsDarkMode] = useState(false);
     const [fontFamily, setFontFamilyState] = useState('var(--font-outfit)');
 
     // Load theme from localStorage on mount

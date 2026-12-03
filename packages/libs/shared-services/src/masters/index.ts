@@ -5,7 +5,5 @@ export * from './device-config.service';
 export * from './vendor-service';
 export * from './application-service';
 export * from './license-master-service';
-export * from './slack-user-service';
-export * from './credential-vault-service';
 export * from './remote-service';
 export * from './country-service';

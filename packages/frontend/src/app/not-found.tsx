@@ -22,7 +22,7 @@ export default function NotFound() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/dashboard">
+                <Link href="/welcome">
                     <Button
                         variant="primary"
                         className="min-w-[140px]"

@@ -23,12 +23,11 @@ export class DashboardService {
             const companyId = reqModel.id;
             const where: any = companyId > 0 ? { companyId } : {};
 
-            const [assetStats, ticketStats, employeeStats, licenseStats, procurementStats] = await Promise.all([
+            const [assetStats, ticketStats, employeeStats, licenseStats] = await Promise.all([
                 this.repository.getAssetStats(companyId),
                 this.repository.getTicketStats(companyId),
                 this.repository.getEmployeeStats(companyId),
-                this.repository.getLicenseStats(companyId),
-                this.repository.getProcurementStats(companyId)
+                this.repository.getLicenseStats(companyId)
             ]);
 
             // Security Metrics Calculations (Direct DB access in Service as requested)
@@ -84,8 +83,7 @@ export class DashboardService {
                         expiryDate: l.expiryDate,
                         assignedTo: l.assignedTo
                     }))
-                },
-                procurement: procurementStats
+                }
             };
             return new DashboardStatsResponseModel(true, 200, 'Dashboard stats retrieved successfully', stats);
         } catch (error) {

@@ -4,8 +4,7 @@ import { AssetInfoEntity } from '../../asset-info/entities/asset-info.entity';
 import { EmployeesEntity } from '../../employees/entities/employees.entity';
 import { TicketsEntity } from '../../tickets/entities/tickets.entity';
 import { CompanyLicenseEntity } from '../../licenses/entities/company-license.entity';
-import { TicketStatusEnum, TicketPriorityEnum, POStatusEnum } from '@bosvault/shared-models';
-import { PurchaseOrderEntity } from '../../procurement/entities/purchase-order.entity';
+import { TicketStatusEnum, TicketPriorityEnum } from '@bosvault/shared-models';
 import { DepartmentsMasterEntity } from '../../masters/department/entities/department.entity';
 import { LicensesMasterEntity } from '../../masters/license/entities/license.entity';
 
@@ -101,31 +100,5 @@ export class DashboardRepository {
 
         const total = await repo.count({ where: companyId > 0 ? { companyId } : {} });
         return { total, expiring };
-    }
-
-    async getProcurementStats(companyId: number) {
-        const repo = this.dataSource.getRepository(PurchaseOrderEntity);
-        const where: any = companyId > 0 ? { companyId } : {};
-
-        const totalPOs = await repo.count({ where });
-
-        const spendQuery = repo.createQueryBuilder('po').select('SUM(po.total_amount)', 'totalSpend')
-            .where('po.status IN (:...statuses)', { statuses: [POStatusEnum.APPROVED, POStatusEnum.ORDERED, POStatusEnum.RECEIVED] });
-
-        if (companyId > 0) {
-            spendQuery.andWhere('po.company_id = :companyId', { companyId });
-        }
-        const spendResult = await spendQuery.getRawOne();
-        const totalSpend = parseFloat(spendResult?.totalSpend || '0');
-
-        const vendorQuery = repo.createQueryBuilder('po').select('COUNT(DISTINCT po.vendor_id)', 'activeVendors');
-        if (companyId > 0) {
-            vendorQuery.where('po.company_id = :companyId', { companyId });
-        }
-        const vendorResult = await vendorQuery.getRawOne();
-        const activeVendors = parseInt(vendorResult?.activeVendors || '0');
-
-        const recent = await repo.find({ where, order: { createdAt: 'DESC' }, take: 5 });
-        return { totalPOs, totalSpend, activeVendors, recent };
     }
 }

@@ -2,20 +2,22 @@
 
 import { usePathname, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import {
     Package, LayoutDashboard, ChevronLeft, ChevronRight, Settings2,
-    BarChart3, Mail, Users, Laptop, ShoppingCart, Key, Network,
+    FileText, BarChart3, Mail, Users, Laptop, ShoppingCart, Key, Network,
     ShieldCheck, Ticket, PlusCircle, UserCircle, BookOpen, CheckSquare,
     Library, Globe, HelpCircle, LayoutGrid, Slack, Contact, Monitor,
-    History, ClipboardCheck, Store, ShieldAlert, Shield, Lock, UserCheck
+    History, ClipboardCheck, Store, ShieldAlert, Shield, Lock, UserCheck,
+    SlidersHorizontal, Activity, Sparkles, Leaf, ChevronsUpDown, ChevronsDownUp
 } from 'lucide-react';
 
 const IconMap: Record<string, any> = {
     LayoutDashboard,
     Settings2,
     BarChart3,
+    FileText,
     Mail,
     Users,
     Laptop,
@@ -42,22 +44,35 @@ const IconMap: Record<string, any> = {
     ShieldAlert,
     Shield,
     Lock,
-    UserCheck
+    UserCheck,
+    SlidersHorizontal,
+    Activity,
+    Sparkles,
+    Leaf
 };
 
 const getIcon = (name: string) => IconMap[name] || Package;
 
 interface SidebarProps {
     isOpen?: boolean;
+    isDesktopExpanded?: boolean;
+    onToggleDesktop?: () => void;
+    onExpandDesktop?: () => void;
     onClose?: () => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ isOpen = true, onClose }) => {
+export const Sidebar: React.FC<SidebarProps> = ({
+    isOpen = false,
+    isDesktopExpanded = true,
+    onToggleDesktop,
+    onExpandDesktop,
+    onClose,
+}) => {
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const { user, allowedMenus } = useAuth();
     const [expandedGroups, setExpandedGroups] = useState<string[]>([]);
-    const [isInitialized, setIsInitialized] = useState(false);
+    const hasInitializedGroupsRef = useRef(false);
 
     // Close mobile menu on route change
     useEffect(() => {
@@ -70,30 +85,22 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = true, onClose }) => {
         return allowedMenus || [];
     }, [allowedMenus]);
 
-    // Sync active group based on current pathname and handle initial expansion
-    useEffect(() => {
-        if (menuTree.length > 0) {
-            // Initial expansion: expand all groups with children
-            if (!isInitialized) {
-                const allParentKeys = menuTree
-                    .filter(m => m.children && m.children.length > 0)
-                    .map(m => m.key);
-                setExpandedGroups(allParentKeys);
-                setIsInitialized(true);
-            }
+    const collapsibleGroupKeys = useMemo(
+        () => menuTree.filter((m: any) => m.children?.length > 0).map((m: any) => m.key),
+        [menuTree]
+    );
 
-            // Also ensure active group is expanded if navigating
-            const activeGroup = menuTree.find(m =>
-                m.children?.some((c: any) =>
-                    c.key === 'dashboard' ? pathname === '/dashboard' : pathname?.startsWith(`/${c.key}`)
-                )
-            );
-            if (activeGroup && !expandedGroups.includes(activeGroup.key)) {
-                setExpandedGroups(prev => prev.includes(activeGroup.key) ? prev : [...prev, activeGroup.key]);
-            }
+    // Open all menu groups initially once menuTree loads
+    useEffect(() => {
+        if (!hasInitializedGroupsRef.current && collapsibleGroupKeys.length > 0) {
+            hasInitializedGroupsRef.current = true;
+            setExpandedGroups(collapsibleGroupKeys);
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [menuTree, pathname, isInitialized]);
+    }, [collapsibleGroupKeys]);
+
+    const areAllExpanded =
+        collapsibleGroupKeys.length > 0 &&
+        collapsibleGroupKeys.every((key: string) => expandedGroups.includes(key));
 
     const toggleGroup = (key: string) => {
         setExpandedGroups(prev =>
@@ -102,6 +109,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = true, onClose }) => {
                 : [...prev, key]
         );
     };
+
+    const toggleAllGroups = () => {
+        setExpandedGroups(areAllExpanded ? [] : collapsibleGroupKeys);
+    };
+
+    const showLabels = isOpen || isDesktopExpanded;
 
     const renderMenuItem = (item: any, depth = 0) => {
         const children = item.children || [];
@@ -113,7 +126,43 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = true, onClose }) => {
         const [keyPath, keyQuery] = item.key.split('?');
         const isActive = keyQuery
             ? pathname === `/${keyPath}` && searchParams.toString().includes(keyQuery)
-            : item.key === 'dashboard' ? pathname === '/dashboard' : pathname?.startsWith(`/${item.key}`);
+            : pathname?.startsWith(`/${item.key}`);
+
+        if (!showLabels && depth === 0) {
+            return (
+                <div key={item.key} className="w-full px-2 mb-1">
+                    {hasChildren ? (
+                        <button
+                            type="button"
+                            title={item.label}
+                            onClick={() => {
+                                onExpandDesktop?.();
+                                setExpandedGroups(prev => (prev.includes(item.key) ? prev : [...prev, item.key]));
+                            }}
+                            className={`w-11 h-11 mx-auto flex items-center justify-center rounded-xl transition-all ${
+                                isExpanded
+                                    ? 'bg-slate-900 text-blue-400'
+                                    : 'text-slate-400 hover:bg-slate-900 hover:text-white'
+                            }`}
+                        >
+                            <Icon strokeWidth={2.25} className="h-5 w-5" />
+                        </button>
+                    ) : (
+                        <Link
+                            href={`/${item.key}`}
+                            title={item.label}
+                            className={`w-11 h-11 mx-auto flex items-center justify-center rounded-xl transition-all ${
+                                isActive
+                                    ? 'bg-blue-900/30 text-blue-400'
+                                    : 'text-slate-400 hover:bg-slate-900 hover:text-white'
+                            }`}
+                        >
+                            <Icon strokeWidth={2.25} className="h-5 w-5" />
+                        </Link>
+                    )}
+                </div>
+            );
+        }
 
         return (
             <div key={item.key} className="w-full">
@@ -137,7 +186,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = true, onClose }) => {
                             </button>
                         ) : (
                             <Link
-                                href={`/${item.key === 'dashboard' ? 'dashboard' : item.key}`}
+                                href={`/${item.key}`}
                                 className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-all group ${isActive
                                     ? 'bg-blue-900/20 text-blue-400'
                                     : 'text-slate-400 hover:bg-slate-900 hover:text-white'
@@ -166,19 +215,30 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = true, onClose }) => {
             fixed lg:static inset-y-0 left-0 z-[60]
             h-screen flex flex-col transition-all duration-300 ease-in-out 
             border-r border-slate-800 bg-slate-950
-            ${isOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0'}
-            lg:w-72 w-72
+            ${isOpen ? 'translate-x-0 shadow-2xl w-72' : `-translate-x-full lg:translate-x-0 ${isDesktopExpanded ? 'lg:w-72' : 'lg:w-[72px]'}`}
         `}>
-            <div className={`h-16 flex items-center px-6 border-b border-slate-900`}>
-                <div className="flex items-center gap-3 w-full">
-                    <Link href="/welcome" className="flex items-center gap-3 flex-1 group">
+            <div className={`h-16 flex items-center ${showLabels ? 'px-5' : 'px-2 justify-center'} border-b border-slate-900`}>
+                <div className={`flex items-center ${showLabels ? 'gap-3 w-full' : 'justify-center'} `}>
+                    <Link href="/welcome" className={`flex items-center gap-3 group ${showLabels ? 'flex-1 justify-start' : 'justify-center'}`}>
                         <div className="w-8 h-8 flex items-center justify-center text-white shrink-0 overflow-hidden group-hover:scale-110 transition-transform">
-                            <img src="/logo.jpeg" alt="Logo" className="h-8 w-8 object-contain" />
+                            <img src="/admin-vault-logo.svg" alt="Logo" className="h-8 w-8 object-contain" />
                         </div>
-                        <h1 className="text-lg font-black text-white tracking-tight group-hover:text-blue-400 transition-colors">
-                            Admin Vault
-                        </h1>
+                        {showLabels && (
+                            <h1 className="text-lg font-black text-white tracking-tight group-hover:text-blue-400 transition-colors whitespace-nowrap">
+                                Admin Vault
+                            </h1>
+                        )}
                     </Link>
+                    {showLabels && onToggleDesktop && (
+                        <button
+                            type="button"
+                            onClick={onToggleDesktop}
+                            title="Collapse sidebar"
+                            className="hidden lg:inline-flex p-1.5 rounded-md hover:bg-slate-800 text-slate-400 hover:text-white"
+                        >
+                            <ChevronLeft className="h-4 w-4" />
+                        </button>
+                    )}
                     <button onClick={onClose} className="lg:hidden p-1 rounded-md hover:bg-slate-800 text-slate-400">
                         <ChevronLeft className="h-5 w-5" />
                     </button>
@@ -186,8 +246,45 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = true, onClose }) => {
             </div>
 
             <div className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-hide py-4 space-y-1">
+                {showLabels && collapsibleGroupKeys.length > 0 && (
+                    <div className="px-4 pb-2 mb-1 flex items-center justify-between border-b border-slate-900">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                            Navigation
+                        </span>
+                        <button
+                            type="button"
+                            onClick={toggleAllGroups}
+                            className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-800 transition-colors"
+                        >
+                            {areAllExpanded ? (
+                                <>
+                                    <ChevronsDownUp className="h-3 w-3" />
+                                    Collapse All
+                                </>
+                            ) : (
+                                <>
+                                    <ChevronsUpDown className="h-3 w-3" />
+                                    Open All
+                                </>
+                            )}
+                        </button>
+                    </div>
+                )}
                 {menuTree.map((item) => renderMenuItem(item))}
             </div>
+
+            {!showLabels && onToggleDesktop && (
+                <div className="hidden lg:flex items-center justify-center py-3 border-t border-slate-900">
+                    <button
+                        type="button"
+                        onClick={onToggleDesktop}
+                        title="Expand sidebar"
+                        className="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition-colors"
+                    >
+                        <ChevronRight className="h-4 w-4" />
+                    </button>
+                </div>
+            )}
         </aside>
     );
 };

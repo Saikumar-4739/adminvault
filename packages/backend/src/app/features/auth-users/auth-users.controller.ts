@@ -3,7 +3,7 @@ import { AuthGuard } from '@nestjs/passport';
 import { JwtAuthGuard } from '../../guards/jwt-auth.guard';
 import { ApiBody, ApiTags, ApiOperation } from '@nestjs/swagger';
 import { AuthUsersService } from './auth-users.service';
-import { DeleteUserModel, GetAllUsersModel, LoginResponseModel, LoginUserModel, LogoutUserModel, RegisterUserModel, UpdateUserModel, RequestAccessModel, ForgotPasswordModel, ResetPasswordModel, RefreshTokenModel, IdRequestModel, AccessRequestsListModel, GlobalResponse, RequestVaultOtpModel, ResetVaultPasswordOtpModel } from '@bosvault/shared-models';
+import { DeleteUserModel, GetAllUsersModel, LoginResponseModel, LoginUserModel, LogoutUserModel, RegisterUserModel, UpdateUserModel, RequestAccessModel, ForgotPasswordModel, ResetPasswordModel, RefreshTokenModel, IdRequestModel, AccessRequestsListModel, GlobalResponse } from '@bosvault/shared-models';
 import { Request, Response } from 'express';
 import { Public } from '../../decorators/public.decorator';
 import { returnException } from '@bosvault/backend-utils';
@@ -162,58 +162,6 @@ export class AuthUsersController {
             } else {
                 return new GlobalResponse(false, 1, "Invalid password");
             }
-        } catch (error) {
-            return returnException(GlobalResponse, error);
-        }
-    }
-
-    @UseGuards(JwtAuthGuard)
-    @Post('set-vault-password')
-    async setVaultPassword(@Req() req: any, @Body() body: { password: string }): Promise<GlobalResponse> {
-        try {
-            await this.service.setVaultPassword(req.user.userId, body.password);
-            return new GlobalResponse(true, 0, "Vault password set successfully");
-        } catch (error) {
-            return returnException(GlobalResponse, error);
-        }
-    }
-
-    @UseGuards(JwtAuthGuard)
-    @Post('verify-vault-password')
-    async verifyVaultPassword(@Req() req: any, @Body() body: { password: string }): Promise<GlobalResponse> {
-        try {
-            const user = await this.service.getUserById(req.user.userId); // Need to make sure getUserById exists or use authUsersRepo
-            if (!user.vaultPasswordHash) {
-                return new GlobalResponse(false, 2, "Vault password not set");
-            }
-            const isValid = await this.service.verifyVaultPassword(req.user.userId, body.password);
-            if (isValid) {
-                return new GlobalResponse(true, 0, "Vault password verified");
-            } else {
-                return new GlobalResponse(false, 1, "Invalid vault password");
-            }
-        } catch (error) {
-            return returnException(GlobalResponse, error);
-        }
-    }
-
-    @UseGuards(JwtAuthGuard)
-    @Post('request-vault-otp')
-    @ApiBody({ type: RequestVaultOtpModel })
-    async requestVaultOtp(@Req() req: any, @Body() reqModel: RequestVaultOtpModel): Promise<GlobalResponse> {
-        try {
-            return await this.service.requestVaultReset(reqModel.email);
-        } catch (error) {
-            return returnException(GlobalResponse, error);
-        }
-    }
-
-    @UseGuards(JwtAuthGuard)
-    @Post('reset-vault-password-otp')
-    @ApiBody({ type: ResetVaultPasswordOtpModel })
-    async resetVaultPasswordOtp(@Req() req: any, @Body() reqModel: ResetVaultPasswordOtpModel): Promise<GlobalResponse> {
-        try {
-            return await this.service.resetVaultPasswordWithOtp(reqModel.email, reqModel.otp, reqModel.newPassword);
         } catch (error) {
             return returnException(GlobalResponse, error);
         }

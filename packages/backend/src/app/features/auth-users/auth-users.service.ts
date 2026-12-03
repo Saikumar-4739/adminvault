@@ -29,6 +29,7 @@ const DEFAULT_MENUS = [
             { key: 'dashboard', label: 'Dashboard', icon: 'LayoutDashboard', roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN, UserRoleEnum.SUPPORT_ADMIN, UserRoleEnum.SITE_ADMIN] },
             { key: 'masters', label: 'Masters', icon: 'Settings2', roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN, UserRoleEnum.SITE_ADMIN] },
             { key: 'reports', label: 'Reports', icon: 'BarChart3', roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN, UserRoleEnum.SUPPORT_ADMIN, UserRoleEnum.SITE_ADMIN] },
+            { key: 'documents', label: 'Documents', icon: 'FileText', roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN, UserRoleEnum.SUPPORT_ADMIN, UserRoleEnum.SITE_ADMIN] },
         ]
     },
     {
@@ -38,8 +39,6 @@ const DEFAULT_MENUS = [
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN, UserRoleEnum.MANAGER, UserRoleEnum.SUPPORT_ADMIN, UserRoleEnum.SITE_ADMIN],
         children: [
             { key: 'employees', label: 'Employees', icon: 'Contact', roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN, UserRoleEnum.SUPPORT_ADMIN, UserRoleEnum.SITE_ADMIN] },
-            { key: 'slack-users', label: 'Slack Users', icon: 'Slack', roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN, UserRoleEnum.SUPPORT_ADMIN, UserRoleEnum.SITE_ADMIN] },
-            { key: 'email-management', label: 'Email Info', icon: 'Mail', roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN, UserRoleEnum.SITE_ADMIN] },
         ]
     },
     {
@@ -50,7 +49,6 @@ const DEFAULT_MENUS = [
         children: [
             { key: 'assets', label: 'Hardware Assets', icon: 'Monitor', roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN, UserRoleEnum.SITE_ADMIN] },
             { key: 'licenses', label: 'Software Licenses', icon: 'Key', roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN, UserRoleEnum.SITE_ADMIN] },
-            { key: 'procurement', label: 'Procurement', icon: 'ShoppingCart', roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN, UserRoleEnum.SITE_ADMIN] }
         ]
     },
     {
@@ -61,7 +59,6 @@ const DEFAULT_MENUS = [
         children: [
             { key: 'users-management', label: 'Authentication', icon: 'UserCheck', roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN, UserRoleEnum.SITE_ADMIN] },
             // { key: 'security-center', label: 'Security Center', icon: 'ShieldAlert', roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN] },
-            { key: 'credential-vault', label: 'Credential Vault', icon: 'Lock', roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN] },
 
         ]
     },
@@ -108,7 +105,7 @@ export class AuthUsersService {
             }
 
             // Look up the employees table to find a matching employee by email
-            const empRecord = await this.dataSource.query(`SELECT id FROM employees WHERE email = $1 AND company_id = $2 AND deleted_at IS NULL LIMIT 1`, [reqModel.email, reqModel.companyId]);
+            const empRecord = await this.dataSource.query(`SELECT id FROM employees WHERE email = ? AND company_id = ? AND deleted_at IS NULL LIMIT 1`, [reqModel.email, reqModel.companyId]);
             const employeeId = empRecord && empRecord.length > 0 ? String(empRecord[0].id) : null;
             await transManager.startTransaction()
             const passwordHash = await bcrypt.hash(reqModel.password, 10)
@@ -163,22 +160,10 @@ export class AuthUsersService {
                 // }
             }
 
-            // Verify Password
-            // let isMatch = await bcrypt.compare(reqModel.password, user.passwordHash);
-            // if (!isMatch) {
-            //     // Temporary migration check for known accounts if hashing was just enabled
-            //     const migrationAccounts = { 'it@5yinc.com': '9645e517723aae3803941ed7c1a0d42cf7b37c07b7b28e872c83d6b1e9215cfa' };
-            //     if (migrationAccounts[user.email] === reqModel.password) {
-            //         // Update user's password hash in DB to the new format (bcrypt of the SHA256)
-            //         user.passwordHash = await bcrypt.hash(reqModel.password, 10);
-            //         await this.authUsersRepo.save(user);
-            //         isMatch = true;
-            //     }
-
-            //     if (!isMatch) {
-            //         throw new ErrorResponse(401, "Invalid credentials");
-            //     }
-            // }
+            // Verify Password (client sends SHA-256 of the password; we store bcrypt of that)
+            if (!user.passwordHash || !(await bcrypt.compare(reqModel.password, user.passwordHash))) {
+                throw new ErrorResponse(401, "Invalid credentials");
+            }
 
             const payload = { username: user.email, email: user.email, sub: user.id, companyId: user.companyId, role: user.userRole };
             const accessToken = this.generateAccessToken(payload);
@@ -250,42 +235,11 @@ export class AuthUsersService {
         }
     }
 
-    async setVaultPassword(userId: number, password: string): Promise<void> {
-        try {
-            const user = await this.authUsersRepo.findOne({ where: { id: userId } });
-            if (!user) {
-                throw new ErrorResponse(0, "User not found");
-            }
-            user.vaultPasswordHash = await bcrypt.hash(password, 10);
-            await this.authUsersRepo.save(user);
-        } catch (error) {
-            throw error;
-        }
-    }
-
-    async verifyVaultPassword(userId: number, password: string): Promise<boolean> {
-        try {
-            const user = await this.authUsersRepo.findOne({ where: { id: userId } });
-            if (!user) {
-                throw new ErrorResponse(0, "User not found");
-            }
-            if (!user.vaultPasswordHash) {
-                // If no vault password is set, we return false or maybe check if there's a fallback.
-                // The user said "Need to have another password not a login password".
-                return false;
-            }
-            const isMatch = await bcrypt.compare(password, user.vaultPasswordHash);
-            return isMatch;
-        } catch (error) {
-            throw error;
-        }
-    }
-
     async requestAccess(reqModel: RequestAccessModel): Promise<GlobalResponse> {
         try {
             // 1. Check if email exists in employees table
             const empRecord = await this.dataSource.query(
-                `SELECT id FROM employees WHERE email = $1 AND deleted_at IS NULL LIMIT 1`,
+                `SELECT id FROM employees WHERE email = ? AND deleted_at IS NULL LIMIT 1`,
                 [reqModel.email]
             );
             if (!empRecord || empRecord.length === 0) {
@@ -572,59 +526,6 @@ export class AuthUsersService {
             const userInfo = new UserResponseModel(user.id, user.fullName, user.companyId, user.email, user.phNumber, user.userRole);
 
             return new LoginResponseModel(true, 0, "Profile retrieved successfully", userInfo, undefined, undefined, menus);
-        } catch (error) {
-            throw error;
-        }
-    }
-
-    async requestVaultReset(email: string): Promise<GlobalResponse> {
-        try {
-            const user = await this.authUsersRepo.findOne({ where: { email } });
-            if (!user) {
-                // Security best practice: don't reveal if user exists
-                return new GlobalResponse(true, 0, "If your account is registered, you will receive an OTP shortly.");
-            }
-
-            const otp = Math.floor(100000 + Math.random() * 900000).toString();
-            const expiry = new Date();
-            expiry.setMinutes(expiry.getMinutes() + 10);
-
-            user.vaultResetOtp = otp;
-            user.vaultResetOtpExpiry = expiry;
-            await this.authUsersRepo.save(user);
-
-            const success = await this.emailService.sendVaultOtpEmail(user.email, otp);
-            if (!success) {
-                throw new ErrorResponse(0, "Failed to send OTP email. Please try again later.");
-            }
-
-            return new GlobalResponse(true, 0, "OTP has been sent to your registered email.");
-        } catch (error) {
-            throw error;
-        }
-    }
-
-    async resetVaultPasswordWithOtp(email: string, otp: string, newPassword: string): Promise<GlobalResponse> {
-        try {
-            const user = await this.authUsersRepo.findOne({ where: { email } });
-            if (!user) {
-                throw new ErrorResponse(0, "User not found");
-            }
-
-            if (!user.vaultResetOtp || user.vaultResetOtp !== otp) {
-                throw new ErrorResponse(0, "Invalid OTP");
-            }
-
-            if (!user.vaultResetOtpExpiry || user.vaultResetOtpExpiry < new Date()) {
-                throw new ErrorResponse(0, "OTP has expired");
-            }
-
-            user.vaultPasswordHash = await bcrypt.hash(newPassword, 10);
-            user.vaultResetOtp = null;
-            user.vaultResetOtpExpiry = null;
-            await this.authUsersRepo.save(user);
-
-            return new GlobalResponse(true, 0, "Vault security key has been reset successfully.");
         } catch (error) {
             throw error;
         }

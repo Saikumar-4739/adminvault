@@ -289,60 +289,6 @@ export class License extends MasterBase {
 
 
 
-export class SlackUserModel extends MasterBase {
-    email: string;
-    slackUserId?: string;
-    displayName?: string;
-    role?: string;
-
-    phone?: string;
-    notes?: string;
-    avatarUrl?: string;
-    employeeId?: number;
-    companyName?: string;
-    isAdmin?: boolean;
-    timezone?: string;
-    timezoneLabel?: string;
-    teamId?: string;
-
-    constructor(
-        id: number,
-        userId: number,
-        name: string,
-        isActive: boolean,
-        email: string,
-        companyId?: number,
-        description?: string,
-        slackUserId?: string,
-        displayName?: string,
-        role?: string,
-
-        phone?: string,
-        notes?: string,
-        avatarUrl?: string,
-        employeeId?: number,
-        companyName?: string,
-        createdAt?: Date,
-        updatedAt?: Date,
-        isAdmin?: boolean,
-        timezone?: string
-    ) {
-        super(id, userId, name, isActive, companyId, description, createdAt, updatedAt);
-        this.email = email;
-        this.slackUserId = slackUserId;
-        this.displayName = displayName;
-        this.role = role;
-
-        this.phone = phone;
-        this.notes = notes;
-        this.avatarUrl = avatarUrl;
-        this.employeeId = employeeId;
-        this.companyName = companyName;
-        this.isAdmin = isAdmin;
-        this.timezone = timezone;
-    }
-}
-
 // ============================================
 // REQUEST MODELS - CREATE
 // ============================================
@@ -394,40 +340,6 @@ export class CreateDeviceConfigModel extends CreateMasterModel {
         this.ram = ram || '';
         this.storage = storage || '';
         this.assetType = assetType;
-    }
-}
-
-export class CreateSlackUserModel extends CreateMasterModel {
-    email: string;
-    slackUserId?: string;
-    displayName?: string;
-    role?: string;
-
-    phone?: string;
-    notes?: string;
-    avatarUrl?: string;
-    employeeId?: number;
-    timezone?: string;
-    timezoneLabel?: string;
-    teamId?: string;
-    isAdmin?: boolean;
-
-    constructor(userId: number, companyId: number, name: string, email: string, description?: string, isActive?: boolean, slackUserId?: string, displayName?: string, role?: string, phone?: string, notes?: string, avatarUrl?: string, employeeId?: number, id?: number, timezone?: string, timezoneLabel?: string, teamId?: string, isAdmin?: boolean) {
-        super(userId, companyId, name, description, isActive, id);
-        this.email = email;
-        this.slackUserId = slackUserId;
-        this.displayName = displayName;
-        this.role = role;
-
-        this.phone = phone;
-        this.notes = notes;
-        this.avatarUrl = avatarUrl;
-        this.employeeId = employeeId;
-        this.isActive = isActive ?? true;
-        this.timezone = timezone;
-        this.timezoneLabel = timezoneLabel;
-        this.teamId = teamId;
-        this.isAdmin = isAdmin;
     }
 }
 
@@ -599,15 +511,6 @@ export class GetAllVendorsResponseModel extends GlobalResponse {
 
 
 
-export class GetAllSlackUsersResponseModel extends GlobalResponse {
-    slackUsers: SlackUserModel[];
-
-    constructor(status: boolean, code: number, message: string, slackUsers: SlackUserModel[]) {
-        super(status, code, message);
-        this.slackUsers = slackUsers;
-    }
-}
-
 // ============================================
 // RESPONSE MODELS - CREATE (Single Item)
 // ============================================
@@ -685,60 +588,6 @@ export class UpdateDeviceConfigResponseModel extends GlobalResponse {
 
 
 
-export class CreateSlackUserResponseModel extends GlobalResponse {
-    slackUser: SlackUserModel;
-
-    constructor(status: boolean, code: number, message: string, slackUser: SlackUserModel) {
-        super(status, code, message);
-        this.slackUser = slackUser;
-    }
-}
-
-
-
-export class UpdateSlackUserModel {
-    id: number;
-    name: string;
-    email: string;
-    description?: string;
-    isActive: boolean;
-    slackUserId?: string;
-    displayName?: string;
-    role?: string;
-
-    phone?: string;
-    notes?: string;
-    companyId?: number;
-    avatarUrl?: string;
-    isAdmin?: boolean;
-    employeeId?: number;
-    timezone?: string;
-    timezoneLabel?: string;
-    teamId?: string;
-
-    constructor(id: number, name: string, email: string, description?: string, isActive = true, slackUserId?: string, displayName?: string, role?: string, phone?: string, notes?: string, companyId?: number, avatarUrl?: string, employeeId?: number, isAdmin?: boolean, timezone?: string, timezoneLabel?: string, teamId?: string) {
-        this.id = id;
-        this.name = name;
-        this.email = email;
-        this.description = description;
-        this.isActive = isActive;
-        this.slackUserId = slackUserId;
-        this.displayName = displayName;
-        this.role = role;
-
-        this.phone = phone;
-        this.notes = notes;
-        this.companyId = companyId;
-        this.avatarUrl = avatarUrl;
-        this.employeeId = employeeId;
-        this.isAdmin = isAdmin;
-        this.timezone = timezone;
-        this.timezoneLabel = timezoneLabel;
-        this.teamId = teamId;
-    }
-}
-
-
 export class DepartmentDropdownModel {
     id: number;
     name: string;
@@ -768,113 +617,6 @@ export class AssetTypeDropdownModel {
 export class AssetTypeDropdownResponse extends GlobalResponse {
     data: AssetTypeDropdownModel[];
     constructor(status: boolean, code: number, message: string, data: AssetTypeDropdownModel[]) {
-        super(status, code, message);
-        this.data = data;
-    }
-}
-
-export class CredentialVaultModel {
-    id!: number;
-    companyId!: number;
-    appName!: string;
-    description?: string;
-    password!: string;
-    expireDate?: Date | string;
-    owner!: string;
-    deviceSerialNumber?: string;
-    ipAddress?: string;
-    recoveryEmail?: string;
-    isActive?: boolean;
-    createdBy!: number;
-    updatedBy?: number;
-    createdAt!: Date | string;
-    updatedAt?: Date | string;
-}
-
-export class CreateCredentialVaultModel {
-    createdBy!: number;
-    companyId!: number;
-    appName!: string;
-    description?: string;
-    password!: string;
-    expireDate?: Date | string;
-    owner!: string;
-    deviceSerialNumber?: string;
-    ipAddress?: string;
-    recoveryEmail?: string;
-    isActive?: boolean;
-
-    constructor(
-        createdBy: number,
-        companyId: number,
-        appName: string,
-        description?: string,
-        password?: string,
-        expireDate?: Date | string,
-        owner?: string,
-        isActive?: boolean,
-        deviceSerialNumber?: string,
-        ipAddress?: string,
-        recoveryEmail?: string
-    ) {
-        this.createdBy = createdBy;
-        this.companyId = companyId;
-        this.appName = appName;
-        this.description = description;
-        this.password = password || '';
-        this.expireDate = expireDate;
-        this.owner = owner || '';
-        this.isActive = isActive;
-        this.deviceSerialNumber = deviceSerialNumber;
-        this.ipAddress = ipAddress;
-        this.recoveryEmail = recoveryEmail;
-    }
-}
-
-export class UpdateCredentialVaultModel {
-    id!: number;
-    appName?: string;
-    description?: string;
-    password?: string;
-    expireDate?: Date | string;
-    owner?: string;
-    deviceSerialNumber?: string;
-    ipAddress?: string;
-    recoveryEmail?: string;
-    isActive?: boolean;
-
-    constructor(
-        id: number,
-        appName?: string,
-        description?: string,
-        password?: string,
-        expireDate?: Date | string,
-        owner?: string,
-        isActive?: boolean,
-        deviceSerialNumber?: string,
-        ipAddress?: string,
-        recoveryEmail?: string
-    ) {
-        this.id = id;
-        this.appName = appName;
-        this.description = description;
-        this.password = password;
-        this.expireDate = expireDate;
-        this.owner = owner;
-        this.isActive = isActive;
-        this.deviceSerialNumber = deviceSerialNumber;
-        this.ipAddress = ipAddress;
-        this.recoveryEmail = recoveryEmail;
-    }
-}
-
-export class DeleteCredentialVaultModel {
-    id!: number;
-}
-
-export class GetAllCredentialVaultResponseModel extends GlobalResponse {
-    data: CredentialVaultModel[];
-    constructor(status: boolean, code: number, message: string, data: CredentialVaultModel[]) {
         super(status, code, message);
         this.data = data;
     }
@@ -1046,23 +788,4 @@ export class UpdateLicenseMasterResponseModel extends GlobalResponse {
         this.license = license;
     }
 }
-
-export class RequestVaultOtpModel {
-    email: string;
-    constructor(email: string) {
-        this.email = email;
-    }
-}
-
-export class ResetVaultPasswordOtpModel {
-    email: string;
-    otp: string;
-    newPassword: string;
-    constructor(email: string, otp: string, newPassword: string) {
-        this.email = email;
-        this.otp = otp;
-        this.newPassword = newPassword;
-    }
-}
-
 

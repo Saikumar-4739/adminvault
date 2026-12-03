@@ -30,10 +30,10 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
   icons: {
     icon: [
-      { url: '/logo.png', sizes: 'any' },
+      { url: '/admin-vault-logo.svg', type: 'image/svg+xml' },
     ],
     apple: [
-      { url: '/logo.png', sizes: '512x512', type: 'image/png' },
+      { url: '/admin-vault-logo.svg', type: 'image/svg+xml' },
     ],
   },
 };
@@ -52,7 +52,7 @@ export default function RootLayout({
               try {
                 const theme = localStorage.getItem('theme');
                 const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                if (theme === 'dark' || (theme === 'system' && supportDarkMode) || (!theme && supportDarkMode)) {
+                if (theme === 'dark' || (theme === 'system' && supportDarkMode)) {
                   document.documentElement.classList.add('dark');
                 } else {
                   document.documentElement.classList.remove('dark');

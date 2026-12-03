@@ -18,6 +18,8 @@ import { AlertMessages } from '@/lib/utils/AlertMessages';
 import { useAuth } from '@/contexts/AuthContext';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { formatPhoneNumberWithCountryCode } from '@/lib/utils';
+import { DynamicCustomFieldsSection } from '@/components/dynamic/DynamicCustomFieldsSection';
+import { customFieldsApi } from '@/lib/api/dynamic';
 
 interface Employee {
     id: number;
@@ -86,6 +88,7 @@ const EmployeesPage: React.FC = () => {
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
     const [employeeToDelete, setEmployeeToDelete] = useState<Employee | null>(null);
     const [isDeleting, setIsDeleting] = useState(false);
+    const [customFieldValues, setCustomFieldValues] = useState<Record<string, any>>({});
 
 
     const fetchEmployees = useCallback(async () => {
@@ -202,6 +205,9 @@ const EmployeesPage: React.FC = () => {
                 );
                 const response = await employeeService.updateEmployee(model);
                 if (response.status) {
+                    if (Object.keys(customFieldValues).length > 0) {
+                        await customFieldsApi.upsertValues('employees', editingEmployee.id, customFieldValues, companyId).catch(() => {});
+                    }
                     AlertMessages.getSuccessMessage(response.message);
                     handleCloseModal();
                     fetchEmployees();
@@ -230,6 +236,10 @@ const EmployeesPage: React.FC = () => {
                 );
                 const response = await employeeService.createEmployee(model);
                 if (response.status) {
+                    const savedId = (response as any)?.data?.id || (response as any)?.employee?.id;
+                    if (savedId && Object.keys(customFieldValues).length > 0) {
+                        await customFieldsApi.upsertValues('employees', savedId, customFieldValues, companyId).catch(() => {});
+                    }
                     AlertMessages.getSuccessMessage(response.message);
                     handleCloseModal();
                     fetchEmployees();
@@ -269,6 +279,7 @@ const EmployeesPage: React.FC = () => {
     const handleCloseModal = () => {
         setIsModalOpen(false);
         setEditingEmployee(null);
+        setCustomFieldValues({});
         setFormData({
             firstName: '', lastName: '', email: '', phone: '', companyId: '', departmentId: '',
             accountStatus: EmployeeStatusEnum.ACTIVE, billingAmount: '', remarks: '', managerId: '',
@@ -754,6 +765,13 @@ const EmployeesPage: React.FC = () => {
                                 placeholder="Any additional notes about the employee..."
                             />
                         </div>
+
+                        <DynamicCustomFieldsSection
+                            entityType="employees"
+                            recordId={editingEmployee?.id}
+                            values={customFieldValues}
+                            onChange={setCustomFieldValues}
+                        />
 
                         <div className="flex justify-end gap-2 pt-4 border-t border-slate-100 dark:border-slate-700">
                             <Button variant="outline" onClick={handleCloseModal} type="button">Cancel</Button>

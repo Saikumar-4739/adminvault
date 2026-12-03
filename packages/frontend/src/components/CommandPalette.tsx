@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Command, Search, ArrowRight, Activity, BookOpen, Plus, LayoutGrid, Users, Package, Key, Network } from 'lucide-react';
+import { Command, Search, ArrowRight, Activity, BookOpen, Plus, Users, Package, Key, Network, SlidersHorizontal, ShieldCheck, ShieldAlert, Globe, Sparkles, Leaf } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 interface Action {
@@ -15,13 +15,20 @@ interface Action {
 }
 
 const ACTIONS: Action[] = [
-    { id: 'dashboard', title: 'Dashboard', description: 'System overview', icon: LayoutGrid, shortcut: 'D', category: 'Navigation', href: '/dashboard' },
     { id: 'assets', title: 'Assets', description: 'Manage hardware & assets', icon: Package, shortcut: 'A', category: 'Navigation', href: '/assets' },
     { id: 'tickets', title: 'Tickets', description: 'Support tickets', icon: Activity, shortcut: 'T', category: 'Navigation', href: '/tickets' },
     { id: 'raise-ticket', title: 'Create Ticket', description: 'Create new support ticket', icon: Plus, shortcut: 'P', category: 'Support', href: '/create-ticket' },
     { id: 'network', title: 'Network', description: 'Network monitoring', icon: Network, shortcut: 'N', category: 'Navigation', href: '/network' },
     { id: 'employees', title: 'Employees', description: 'Manage employees', icon: Users, shortcut: 'E', category: 'Navigation', href: '/employees' },
+    { id: 'assets-info', title: 'Assets Info', description: 'Hardware & asset info directory', icon: Package, shortcut: 'I', category: 'Navigation', href: '/assets-info' },
     { id: 'licenses', title: 'Licenses', description: 'Software licenses', icon: Key, shortcut: 'K', category: 'Security', href: '/licenses' },
+    { id: 'custom-fields', title: 'Custom Fields Studio', description: 'Dynamic form fields builder', icon: SlidersHorizontal, shortcut: 'F', category: 'Navigation', href: '/custom-fields' },
+    { id: 'role-permissions', title: 'Role & Menu Studio', description: 'Dynamic role menus & permissions', icon: ShieldCheck, shortcut: 'R', category: 'Security', href: '/role-permissions' },
+    { id: 'activity-logs', title: 'Live Activity Logs', description: 'Real-time audit stream', icon: Activity, shortcut: 'L', category: 'Security', href: '/activity-logs' },
+    { id: 'security-center', title: 'Security Center', description: 'MFA, sessions, user suspension & JIT access', icon: ShieldAlert, shortcut: 'S', category: 'Security', href: '/security-center' },
+    { id: 'tenant-admin', title: 'Tenant & APIs', description: 'Multi-tenant policies, API keys & webhooks', icon: Globe, shortcut: 'M', category: 'Security', href: '/tenant-admin' },
+    { id: 'automation', title: 'Automation & AI', description: 'Recipes, checklists, NL search & triage', icon: Sparkles, shortcut: 'W', category: 'Navigation', href: '/automation' },
+    { id: 'saas-esg', title: 'SaaS & ESG Spend', description: 'SaaS shadow IT & carbon footprint', icon: Leaf, shortcut: 'G', category: 'Navigation', href: '/saas-esg' },
     { id: 'kb', title: 'Help Center', description: 'Documentation & guides', icon: BookOpen, shortcut: 'H', category: 'Support', href: '/knowledge-base' },
 ];
 

@@ -49,7 +49,7 @@ adminvault/
 
 ### Prerequisites
 - **Node.js**: v20 or higher
-- **PostgreSQL**
+- **MySQL** (8+)
 - **Git**
 
 ### Installation
@@ -68,13 +68,13 @@ adminvault/
 1. Navigate to `documents/environments/`.
 2. Create/update your environment file (e.g., `dev.env`).
 3. Ensure the following variables are set:
-   - Database: `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_DATABASE`
+   - Database: `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_DATABASE` (defaults: `localhost:3306`, `root` / `1234`, database `adminvault`)
    - Auth: `JWT_SECRET`, `JWT_REFRESH_SECRET_KEY`, `SESSION_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CALLBACK_URL`
    - App: `NODE_ENV`, `PORT` (default `3001`), `FRONTEND_URL`, `APP_AVS_SERVICE_URL`, `NEXT_PUBLIC_APP_AVS_SERVICE_URL`
    - Integrations: `SLACK_BOT_TOKEN`, `EMAIL_USER`, `EMAIL_PASS`
    - Uploads & limits: `UPLOAD_DIR`, `MAX_FILE_SIZE`, `RATE_LIMIT_TTL`, `RATE_LIMIT_MAX`
 
-> **Note:** TypeORM `synchronize` is disabled. Apply schema changes manually (see `documents/sql/alters.sql`). SSL is enabled automatically for Aiven and Azure database hosts.
+> **Note:** TypeORM `synchronize` is enabled outside production (tables are created automatically on a fresh MySQL database) and disabled in production. In production, apply schema changes manually (see `documents/sql/alters.sql`).
 
 ---
 

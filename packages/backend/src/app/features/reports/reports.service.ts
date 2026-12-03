@@ -187,23 +187,23 @@ export class ReportsService {
             .leftJoin(EmployeesEntity, 'e1', 'a.assignedToEmployeeId = e1.id')
             .leftJoin(EmployeesEntity, 'e2', 'a.previousUserEmployeeId = e2.id')
             .select([
-                'a.id AS "assetId"',
-                'a.serial_number AS "serialNumber"',
-                'a.model AS "model"',
-                'a.configuration AS "configuration"',
-                'a.box_no AS "boxNo"',
-                'a.asset_status_enum AS "status"',
-                'a.purchase_date AS "purchaseDate"',
-                'a.warranty_expiry AS "warrantyExpiry"',
-                'a.user_assigned_date AS "userAssignedDate"',
-                'a.last_return_date AS "lastReturnDate"',
-                'a.created_at AS "createdAt"',
-                'a.updated_at AS "updatedAt"',
-                'd.name AS "deviceName"',
-                'b.laptop_company AS "brandName"',
-                "CONCAT(e1.first_name, ' ', e1.last_name) AS \"assignedTo\"",
-                'e1.email AS "assignedEmail"',
-                "CONCAT(e2.first_name, ' ', e2.last_name) AS \"previousUser\""
+                'a.id AS `assetId`',
+                'a.serial_number AS `serialNumber`',
+                'a.model AS `model`',
+                'a.configuration AS `configuration`',
+                'a.box_no AS `boxNo`',
+                'a.asset_status_enum AS `status`',
+                'a.purchase_date AS `purchaseDate`',
+                'a.warranty_expiry AS `warrantyExpiry`',
+                'a.user_assigned_date AS `userAssignedDate`',
+                'a.last_return_date AS `lastReturnDate`',
+                'a.created_at AS `createdAt`',
+                'a.updated_at AS `updatedAt`',
+                'd.name AS `deviceName`',
+                'b.laptop_company AS `brandName`',
+                "CONCAT(e1.first_name, ' ', e1.last_name) AS `assignedTo`",
+                'e1.email AS `assignedEmail`',
+                "CONCAT(e2.first_name, ' ', e2.last_name) AS `previousUser`"
             ])
             .orderBy('a.id', 'DESC')
             .getRawMany();
@@ -238,18 +238,18 @@ export class ReportsService {
             .innerJoin(EmployeesEntity, 'e1', 'a.assignedToEmployeeId = e1.id')
             .leftJoin(DepartmentsMasterEntity, 'dept', 'e1.departmentId = dept.id')
             .select([
-                'a.id AS "assetId"',
-                'a.serial_number AS "serialNumber"',
-                'a.model AS "model"',
-                'a.configuration AS "configuration"',
-                'a.asset_status_enum AS "status"',
-                'a.user_assigned_date AS "userAssignedDate"',
-                'd.name AS "deviceName"',
-                'b.laptop_company AS "brandName"',
-                "CONCAT(e1.first_name, ' ', e1.last_name) AS \"assignedTo\"",
-                'e1.email AS "assignedEmail"',
-                'e1.ph_number AS "assignedPhone"',
-                'dept.name AS "assignedDepartment"'
+                'a.id AS `assetId`',
+                'a.serial_number AS `serialNumber`',
+                'a.model AS `model`',
+                'a.configuration AS `configuration`',
+                'a.asset_status_enum AS `status`',
+                'a.user_assigned_date AS `userAssignedDate`',
+                'd.name AS `deviceName`',
+                'b.laptop_company AS `brandName`',
+                "CONCAT(e1.first_name, ' ', e1.last_name) AS `assignedTo`",
+                'e1.email AS `assignedEmail`',
+                'e1.ph_number AS `assignedPhone`',
+                'dept.name AS `assignedDepartment`'
             ])
             .where('a.assignedToEmployeeId IS NOT NULL')
             .orderBy('e1.first_name', 'ASC')
@@ -284,15 +284,15 @@ export class ReportsService {
             .leftJoin(DepartmentsMasterEntity, 'd', 'e.departmentId = d.id')
             .leftJoin(CompanyInfoEntity, 'c', 'e.companyId = c.id')
             .select([
-                'e.id AS "id"',
-                'e.first_name AS "firstName"',
-                'e.last_name AS "lastName"',
-                'e.email AS "email"',
-                'e.ph_number AS "phone"',
-                'e.emp_status AS "status"',
-                'e.created_at AS "joinDate"',
-                'd.name AS "departmentName"',
-                'c.company_name AS "companyName"'
+                'e.id AS `id`',
+                'e.first_name AS `firstName`',
+                'e.last_name AS `lastName`',
+                'e.email AS `email`',
+                'e.ph_number AS `phone`',
+                'e.emp_status AS `status`',
+                'e.created_at AS `joinDate`',
+                'd.name AS `departmentName`',
+                'c.company_name AS `companyName`'
             ])
             .orderBy('e.id', 'DESC')
             .getRawMany();
@@ -324,15 +324,15 @@ export class ReportsService {
             .leftJoin(EmployeesEntity, 'e1', 't.employeeId = e1.id')
             .leftJoin(EmployeesEntity, 'e2', 't.assignAdminId = e2.id')
             .select([
-                't.ticket_code AS "ticketCode"',
-                't.subject AS "subject"',
-                't.priority_enum AS "priority"',
-                't.category_enum AS "category"',
-                't.ticket_status AS "status"',
-                't.created_at AS "createdAt"',
-                't.resolved_at AS "resolvedAt"',
-                "CONCAT(e1.first_name, ' ', e1.last_name) AS \"raisedBy\"",
-                "CONCAT(e2.first_name, ' ', e2.last_name) AS \"assignedTo\""
+                't.ticket_code AS `ticketCode`',
+                't.subject AS `subject`',
+                't.priority_enum AS `priority`',
+                't.category_enum AS `category`',
+                't.ticket_status AS `status`',
+                't.created_at AS `createdAt`',
+                't.resolved_at AS `resolvedAt`',
+                "CONCAT(e1.first_name, ' ', e1.last_name) AS `raisedBy`",
+                "CONCAT(e2.first_name, ' ', e2.last_name) AS `assignedTo`"
             ])
             .orderBy('t.created_at', 'DESC')
             .getRawMany();
@@ -358,19 +358,19 @@ export class ReportsService {
             .leftJoin(DeviceConfigEntity, 'b', 'a.deviceConfigId = b.id')
             .leftJoin(EmployeesEntity, 'e1', 'a.assignedToEmployeeId = e1.id')
             .select([
-                'a.id AS "assetId"',
-                'a.serial_number AS "serialNumber"',
-                'a.model AS "model"',
-                'a.warranty_expiry::date AS "warrantyExpiry"',
-                'a.purchase_date::date AS "purchaseDate"',
-                'd.name AS "deviceName"',
-                'b.laptop_company AS "brandName"',
-                "CONCAT(e1.first_name, ' ', e1.last_name) AS \"assignedTo\"",
-                '(a.warranty_expiry::date - CURRENT_DATE) AS "daysUntilExpiry"'
+                'a.id AS `assetId`',
+                'a.serial_number AS `serialNumber`',
+                'a.model AS `model`',
+                'DATE(a.warranty_expiry) AS `warrantyExpiry`',
+                'DATE(a.purchase_date) AS `purchaseDate`',
+                'd.name AS `deviceName`',
+                'b.laptop_company AS `brandName`',
+                "CONCAT(e1.first_name, ' ', e1.last_name) AS `assignedTo`",
+                'DATEDIFF(a.warranty_expiry, CURRENT_DATE) AS `daysUntilExpiry`'
             ])
             .where('a.warranty_expiry IS NOT NULL')
-            .andWhere('a.warranty_expiry::date >= CURRENT_DATE')
-            .orderBy('a.warranty_expiry::date', 'ASC')
+            .andWhere('DATE(a.warranty_expiry) >= CURRENT_DATE')
+            .orderBy('DATE(a.warranty_expiry)', 'ASC')
             .getRawMany();
 
         return rawResults.map((asset: any) => ({
@@ -393,11 +393,11 @@ export class ReportsService {
             .leftJoin(AssetTypeMasterEntity, 'd', 'a.deviceId = d.id')
             .leftJoin(DeviceConfigEntity, 'b', 'a.deviceConfigId = b.id')
             .select([
-                'dept.name AS "departmentName"',
-                'd.name AS "deviceName"',
-                'b.laptop_company AS "brandName"',
-                'COUNT(a.id) AS "assetCount"',
-                "STRING_AGG(a.serial_number, ', ') AS \"serialNumbers\""
+                'dept.name AS `departmentName`',
+                'd.name AS `deviceName`',
+                'b.laptop_company AS `brandName`',
+                'COUNT(a.id) AS `assetCount`',
+                "GROUP_CONCAT(a.serial_number SEPARATOR ', ') AS `serialNumbers`"
             ])
             .where('a.assignedToEmployeeId IS NOT NULL')
             .groupBy('dept.name')
@@ -422,13 +422,13 @@ export class ReportsService {
             .leftJoin(AssetTypeMasterEntity, 'd', 'a.deviceId = d.id')
             .leftJoin(DeviceConfigEntity, 'b', 'a.deviceConfigId = b.id')
             .select([
-                'd.name AS "deviceName"',
-                'b.laptop_company AS "brandName"',
-                'a.model AS "model"',
-                'a.asset_status_enum AS "status"',
-                'COUNT(a.id) AS "totalAssets"',
-                'SUM(CASE WHEN a.assigned_to_employee_id IS NOT NULL THEN 1 ELSE 0 END) AS "assignedCount"',
-                'SUM(CASE WHEN a.assigned_to_employee_id IS NULL THEN 1 ELSE 0 END) AS "unassignedCount"'
+                'd.name AS `deviceName`',
+                'b.laptop_company AS `brandName`',
+                'a.model AS `model`',
+                'a.asset_status_enum AS `status`',
+                'COUNT(a.id) AS `totalAssets`',
+                'SUM(CASE WHEN a.assigned_to_employee_id IS NOT NULL THEN 1 ELSE 0 END) AS `assignedCount`',
+                'SUM(CASE WHEN a.assigned_to_employee_id IS NULL THEN 1 ELSE 0 END) AS `unassignedCount`'
             ])
             .groupBy('d.name')
             .addGroupBy('b.laptop_company')
@@ -455,14 +455,14 @@ export class ReportsService {
             .leftJoin(AssetTypeMasterEntity, 'd', 'a.deviceId = d.id')
             .leftJoin(DeviceConfigEntity, 'b', 'a.deviceConfigId = b.id')
             .select([
-                'a.id AS "assetId"',
-                'a.serial_number AS "serialNumber"',
-                'a.model AS "model"',
-                'a.configuration AS "configuration"',
-                'a.asset_status_enum AS "status"',
-                'a.purchase_date AS "purchaseDate"',
-                'd.name AS "deviceName"',
-                'b.laptop_company AS "brandName"'
+                'a.id AS `assetId`',
+                'a.serial_number AS `serialNumber`',
+                'a.model AS `model`',
+                'a.configuration AS `configuration`',
+                'a.asset_status_enum AS `status`',
+                'a.purchase_date AS `purchaseDate`',
+                'd.name AS `deviceName`',
+                'b.laptop_company AS `brandName`'
             ])
             .where('a.assignedToEmployeeId IS NULL')
             .orderBy('a.created_at', 'DESC')
@@ -485,9 +485,9 @@ export class ReportsService {
             .createQueryBuilder('e')
             .leftJoin(DepartmentsMasterEntity, 'dept', 'e.departmentId = dept.id')
             .select([
-                'dept.name AS "departmentName"',
-                'COUNT(e.id) AS "employeeCount"',
-                "STRING_AGG(CONCAT(e.first_name, ' ', e.last_name), ', ') AS \"employees\""
+                'dept.name AS `departmentName`',
+                'COUNT(e.id) AS `employeeCount`',
+                "GROUP_CONCAT(CONCAT(e.first_name, ' ', e.last_name) SEPARATOR ', ') AS `employees`"
             ])
             .groupBy('dept.name')
             .orderBy('"employeeCount"', 'DESC')
@@ -507,15 +507,15 @@ export class ReportsService {
             .leftJoin(EmployeesEntity, 'e1', 't.employeeId = e1.id')
             .leftJoin(EmployeesEntity, 'e2', 't.assignAdminId = e2.id')
             .select([
-                't.ticket_code AS "ticketCode"',
-                't.subject AS "subject"',
-                't.priority_enum AS "priority"',
-                't.category_enum AS "category"',
-                't.ticket_status AS "status"',
-                't.created_at AS "createdAt"',
-                "CONCAT(e1.first_name, ' ', e1.last_name) AS \"raisedBy\"",
-                "CONCAT(e2.first_name, ' ', e2.last_name) AS \"assignedTo\"",
-                '(CURRENT_DATE - t.created_at::date) AS "daysOpen"'
+                't.ticket_code AS `ticketCode`',
+                't.subject AS `subject`',
+                't.priority_enum AS `priority`',
+                't.category_enum AS `category`',
+                't.ticket_status AS `status`',
+                't.created_at AS `createdAt`',
+                "CONCAT(e1.first_name, ' ', e1.last_name) AS `raisedBy`",
+                "CONCAT(e2.first_name, ' ', e2.last_name) AS `assignedTo`",
+                'DATEDIFF(CURRENT_DATE, t.created_at) AS `daysOpen`'
             ])
             .where('t.ticket_status NOT IN (:...statuses)', { statuses: [TicketStatusEnum.RESOLVED, TicketStatusEnum.CLOSED] })
             .orderBy('t.priority_enum', 'DESC')
@@ -541,15 +541,15 @@ export class ReportsService {
             .leftJoin(EmployeesEntity, 'e1', 't.employeeId = e1.id')
             .leftJoin(EmployeesEntity, 'e2', 't.assignAdminId = e2.id')
             .select([
-                't.ticket_code AS "ticketCode"',
-                't.subject AS "subject"',
-                't.priority_enum AS "priority"',
-                't.category_enum AS "category"',
-                't.created_at AS "createdAt"',
-                't.resolved_at AS "resolvedAt"',
-                "CONCAT(e1.first_name, ' ', e1.last_name) AS \"raisedBy\"",
-                "CONCAT(e2.first_name, ' ', e2.last_name) AS \"resolvedBy\"",
-                '(t.resolved_at::date - t.created_at::date) AS "resolutionDays"'
+                't.ticket_code AS `ticketCode`',
+                't.subject AS `subject`',
+                't.priority_enum AS `priority`',
+                't.category_enum AS `category`',
+                't.created_at AS `createdAt`',
+                't.resolved_at AS `resolvedAt`',
+                "CONCAT(e1.first_name, ' ', e1.last_name) AS `raisedBy`",
+                "CONCAT(e2.first_name, ' ', e2.last_name) AS `resolvedBy`",
+                'DATEDIFF(t.resolved_at, t.created_at) AS `resolutionDays`'
             ])
             .where('t.ticket_status IN (:...statuses)', { statuses: [TicketStatusEnum.RESOLVED, TicketStatusEnum.CLOSED] })
             .orderBy('t.resolvedAt', 'DESC')
@@ -572,15 +572,15 @@ export class ReportsService {
         const rawResults = await this.dataSource.getRepository(TicketsEntity)
             .createQueryBuilder('t')
             .select([
-                't.priority_enum AS "priority"',
-                't.ticket_status AS "status"',
-                'COUNT(t.id) AS "ticketCount"',
-                'AVG(COALESCE(t.resolved_at::date, CURRENT_DATE) - t.created_at::date) AS "avgResolutionDays"'
+                't.priority_enum AS `priority`',
+                't.ticket_status AS `status`',
+                'COUNT(t.id) AS `ticketCount`',
+                'AVG(DATEDIFF(COALESCE(t.resolved_at, CURRENT_DATE), t.created_at)) AS `avgResolutionDays`'
             ])
             .groupBy('t.priority_enum')
             .addGroupBy('t.ticketStatus')
             .orderBy(
-                `CASE t.priority_enum::text
+                `CASE t.priority_enum
                     WHEN 'urgent' THEN 1
                     WHEN 'high' THEN 2
                     WHEN 'medium' THEN 3
@@ -604,14 +604,14 @@ export class ReportsService {
         const rawResults = await this.dataSource.getRepository(TicketsEntity)
             .createQueryBuilder('t')
             .select([
-                't.category_enum AS "category"',
-                't.ticket_status AS "status"',
-                'COUNT(t.id) AS "ticketCount"',
-                'AVG(COALESCE(t.resolved_at::date, CURRENT_DATE) - t.created_at::date) AS "avgResolutionDays"'
+                't.category_enum AS `category`',
+                't.ticket_status AS `status`',
+                'COUNT(t.id) AS `ticketCount`',
+                'AVG(DATEDIFF(COALESCE(t.resolved_at, CURRENT_DATE), t.created_at)) AS `avgResolutionDays`'
             ])
             .groupBy('t.category_enum')
             .addGroupBy('t.ticketStatus')
-            .orderBy('"ticketCount"', 'DESC')
+            .orderBy('`ticketCount`', 'DESC')
             .getRawMany();
 
         return rawResults.map((row: any) => ({
@@ -629,9 +629,9 @@ export class ReportsService {
             .leftJoin(EmployeesEntity, 'e', 'd.id = e.departmentId')
             .leftJoin(AssetInfoEntity, 'a', 'e.id = a.assignedToEmployeeId')
             .select([
-                'd.name AS "departmentName"',
-                'COUNT(DISTINCT e.id) AS "employeeCount"',
-                'COUNT(DISTINCT a.id) AS "assetCount"'
+                'd.name AS `departmentName`',
+                'COUNT(DISTINCT e.id) AS `employeeCount`',
+                'COUNT(DISTINCT a.id) AS `assetCount`'
             ])
             .groupBy('d.name')
             .orderBy('"employeeCount"', 'DESC')
@@ -651,15 +651,15 @@ export class ReportsService {
             .leftJoin(LicensesMasterEntity, 'a', 'l.applicationId = a.id')
             .leftJoin(EmployeesEntity, 'e', 'l.assignedEmployeeId = e.id')
             .select([
-                'l.id AS "id"',
-                'l.license_key AS "licenseKey"',
-                'l.purchase_date AS "purchaseDate"',
-                'l.assigned_date AS "assignedDate"',
-                'l.expiry_date AS "expiryDate"',
-                'l.remarks AS "remarks"',
-                'c.company_name AS "companyName"',
-                'a.name AS "softwareName"',
-                "CONCAT(e.first_name, ' ', e.last_name) AS \"assignedEmployee\""
+                'l.id AS `id`',
+                'l.license_key AS `licenseKey`',
+                'l.purchase_date AS `purchaseDate`',
+                'l.assigned_date AS `assignedDate`',
+                'l.expiry_date AS `expiryDate`',
+                'l.remarks AS `remarks`',
+                'c.company_name AS `companyName`',
+                'a.name AS `softwareName`',
+                "CONCAT(e.first_name, ' ', e.last_name) AS `assignedEmployee`"
             ])
             .orderBy('l.created_at', 'DESC')
             .getRawMany();
@@ -682,9 +682,9 @@ export class ReportsService {
             .leftJoin(AssetInfoEntity, 'a', 'b.id = a.deviceConfigId')
             .leftJoin(AssetTypeMasterEntity, 'd', 'a.deviceId = d.id')
             .select([
-                'b.laptop_company AS "brandName"',
-                'd.name AS "deviceType"',
-                'COUNT(a.id) AS "assetCount"'
+                'b.laptop_company AS `brandName`',
+                'd.name AS `deviceType`',
+                'COUNT(a.id) AS `assetCount`'
             ])
             .groupBy('b.laptop_company')
             .addGroupBy('d.name')

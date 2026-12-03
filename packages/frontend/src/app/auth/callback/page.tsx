@@ -25,7 +25,7 @@ export default function AuthCallbackPage() {
             // Store tokens in AuthContext/LocalStorage
             loginWithTokens(accessToken, refreshToken).then(() => {
                 AlertMessages.getSuccessMessage('Logged in with Google successfully!');
-                router.push('/dashboard');
+                router.push('/welcome');
             }).catch(() => {
                 AlertMessages.getErrorMessage('Failed to complete Google authentication');
                 router.push('/login');
@@ -36,10 +36,10 @@ export default function AuthCallbackPage() {
     }, [router, searchParams, loginWithTokens]);
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-950">
+        <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950">
             <div className="flex flex-col items-center gap-4">
-                <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-500 border-t-transparent shadow-[0_0_20px_rgba(59,130,246,0.5)]"></div>
-                <p className="text-white font-medium animate-pulse">Completing authentication...</p>
+                <div className="animate-spin rounded-full h-12 w-12 border-4 border-indigo-600 dark:border-blue-500 border-t-transparent shadow-lg shadow-indigo-500/20"></div>
+                <p className="text-slate-700 dark:text-white font-medium animate-pulse">Completing authentication...</p>
             </div>
         </div>
     );

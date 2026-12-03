@@ -10,18 +10,15 @@ export const typeOrmAsyncConfig: TypeOrmModuleAsyncOptions = {
     inject: [ConfigService],
     useFactory: async (configService: ConfigService): Promise<TypeOrmModuleOptions> => {
         return {
-            type: 'postgres',
+            type: 'mysql',
             host: configService.get<string>('DB_HOST', ''),
-            port: configService.get<number>('DB_PORT', 5432),
+            port: configService.get<number>('DB_PORT', 3306),
             username: configService.get<string>('DB_USERNAME', ''),
             password: configService.get<string>('DB_PASSWORD', ''),
             database: configService.get<string>('DB_DATABASE', ''),
-            synchronize: false,
+            synchronize: configService.get<string>('NODE_ENV') !== 'production', // auto-create tables in dev on a fresh MySQL DB
             logging: configService.get<string>('NODE_ENV') !== 'production',
             autoLoadEntities: true,
-            ssl: configService.get<string>('DB_HOST')?.includes('aivencloud.com') || configService.get<string>('DB_HOST')?.includes('database.azure.com')
-                ? { rejectUnauthorized: false }
-                : false,
         };
     },
 };

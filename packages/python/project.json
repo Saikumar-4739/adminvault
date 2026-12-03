@@ -1,0 +1,22 @@
+{
+  "name": "@org/python",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/python/app",
+  "projectType": "application",
+  "tags": ["python", "fastapi"],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "packages/python/.venv/bin/python packages/python/run.py"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/python",
+        "command": ".venv/bin/pytest -v"
+      }
+    }
+  }
+}

@@ -139,7 +139,7 @@ export class AssetInfoRepository extends Repository<AssetInfoEntity> {
 
         if (reqModel.searchQuery) {
             query.andWhere(
-                '(asset.serialNumber ILIKE :search OR device.name ILIKE :search)',
+                '(asset.serialNumber LIKE :search OR device.name LIKE :search)',
                 { search: `%${reqModel.searchQuery}%` }
             );
         }

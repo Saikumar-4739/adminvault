@@ -11,7 +11,5 @@ export * from './dashboard'
 export * from './notifications';
 export * from './config';
 export * from './knowledge-base';
-export * from './procurement';
-export * from './contracts';
 export * from './email'
 export * from './utils/date-utils';

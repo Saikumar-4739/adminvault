@@ -25,7 +25,7 @@ export class KnowledgeItemsRepository extends Repository<KnowledgeArticleEntity>
             .where('1=1'); // Dummy where to use andWhere for everything else
 
         if (reqModel.query) {
-            queryBuilder.andWhere('(article.title ILIKE :q OR article.content ILIKE :q)', { q: `%${reqModel.query}%` });
+            queryBuilder.andWhere('(article.title LIKE :q OR article.content LIKE :q)', { q: `%${reqModel.query}%` });
         }
 
         if (reqModel.category && reqModel.category !== KnowledgeCategoryEnum.OTHER) {

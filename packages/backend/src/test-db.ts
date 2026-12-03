@@ -5,13 +5,12 @@ import * as path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '../../documents/environments/dev.env') });
 
 const dataSource = new DataSource({
-    type: 'postgres',
+    type: 'mysql',
     host: process.env.DB_HOST,
-    port: parseInt(process.env.DB_PORT || '5432'),
+    port: parseInt(process.env.DB_PORT || '3306'),
     username: process.env.DB_USERNAME,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_DATABASE,
-    ssl: (process.env.DB_HOST?.includes('aivencloud.com') || process.env.DB_HOST?.includes('database.azure.com')) ? { rejectUnauthorized: false } : false,
 });
 
 async function run() {
